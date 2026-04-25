@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Simbu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #2b0000, #000);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* CENTER BOX */
+.box {
+  margin-top: 100px;
+  padding: 20px;
+}
+
+/* TEXT */
+h1 {
+  font-size: 2.5em;
+  color: #ff4d6d;
+}
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* BUTTONS */
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.yes {
+  background: red;
+  color: white;
+  box-shadow: 0 0 15px red;
+}
+
+.no {
+  background: black;
+  color: white;
+  position: relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Simbu ❤️</h1>
+
+  <p>
+    You called me <b>Rose</b>… 🌹<br>
+    and that’s how our story began — <b>25-04-2024</b>
+  </p>
+
+  <p>
+    Ice creams 🍦, momos, little moments…<br>
+    and that train goodbye 🥺<br><br>
+    Apart from me, no one is that close to you…<br>
+    and the way you love me… completely… 365 ❤️
+  </p>
+
+  <h2>Are you willing to do immense amount of effort for me? 💍</h2>
+
+  <button class="yes" onclick="yesClick()">YES ❤️</button>
+  <button class="no" id="noBtn">NO 😢</button>
+</div>
+
+<script>
+/* FALLING HEARTS */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 500);
+
+/* YES CLICK */
+function yesClick() {
+  document.body.innerHTML = `
+    <div style="margin-top:200px;">
+      <h1>❤️ Forever starts now ❤️</h1>
+      <p>— Simbu & Rose —</p>
+    </div>
+  `;
+}
+
+/* NO BUTTON (moves only when hovered) */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
